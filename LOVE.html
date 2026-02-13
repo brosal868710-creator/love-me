@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>តើអ្នកស្រឡាញ់ខ្ញុំទេ? ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .gif-container img {
+            width: 200px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin: 20px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #888;
+            color: white;
+            position: absolute;
+        }
+
+        /* សម្រាប់ផ្ទាំងជោគជ័យ */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="questionSection" class="container">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp6NGozeW5hMzN4ZHR6amFmZzR5eHh4eHh4eHh4eHh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/c76IJLufpNUMo/giphy.gif" alt="Cute Cat">
+        </div>
+        <h1>តើអ្នកស្រឡាញ់ខ្ញុំទេ? 🥺❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" class="btn">ស្រឡាញ់</button>
+            <button id="noBtn" class="btn">អត់ទេ</button>
+        </div>
+    </div>
+
+    <div id="successSection" class="container hidden">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZpNXp6NGozeW5hMzN4ZHR6amFmZzR5eHh4eHh4eHh4eHh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="Happy Cat">
+        </div>
+        <h1>យេ! ខ្ញុំក៏ស្រឡាញ់អ្នកដែរ! 😍💖</h1>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionSection = document.getElementById('questionSection');
+        const successSection = document.getElementById('successSection');
+
+        let yesFontSize = 1.2;
+
+        // នៅពេលដាក់ Mouse លើប៊ូតុង "No" វានឹងរត់គេច
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // រាល់ពេលប៊ូតុង No រត់ ប៊ូតុង Yes នឹងរីកធំបន្តិចម្តងៗ
+            yesFontSize += 0.2;
+            yesBtn.style.fontSize = `${yesFontSize}rem`;
+            yesBtn.style.padding = `${15 * yesFontSize/1.2}px ${30 * yesFontSize/1.2}px`;
+        });
+
+        // នៅពេលចុច "Yes"
+        yesBtn.addEventListener('click', () => {
+            questionSection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+            
+            // បន្ថែម Effect ធ្លាក់បេះដូង (Optional)
+            confetti();
+        });
+
+        function confetti() {
+            // អ្នកអាចបន្ថែម Library បាញ់បក្សី ឬ Effect ផ្សេងៗនៅទីនេះ
+            alert("អរគុណដែលស្រឡាញ់ខ្ញុំ! 😘");
+        }
+    </script>
+</body>
+</html>
