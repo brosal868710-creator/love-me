@@ -2,34 +2,45 @@
 <html lang="km">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>តើអ្នកស្រឡាញ់ខ្ញុំទេ? ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
         body {
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            margin: 0;
             background-color: #ffeef2;
-            font-family: 'Quicksand', sans-serif;
-            overflow: hidden;
+            overflow: hidden; /* ការពារកុំឱ្យប៊ូតុងរត់ចេញក្រៅអេក្រង់ហើយមាន Scroll */
             text-align: center;
+            touch-action: manipulation; /* ធ្វើឱ្យការ Touch លើទូរស័ព្ទរហ័ស */
         }
 
         .container {
             padding: 20px;
+            width: 100%;
         }
 
         .gif-container img {
-            width: 200px;
-            border-radius: 15px;
+            width: 180px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
         h1 {
             color: #d63384;
-            font-size: 2rem;
-            margin: 20px 0;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
         }
 
         .buttons {
@@ -37,7 +48,7 @@
             justify-content: center;
             align-items: center;
             gap: 20px;
-            margin-top: 20px;
+            height: 100px; /* កំណត់កម្ពស់ដើម្បីកុំឱ្យប៊ូតុងបាំងគ្នា */
         }
 
         .btn {
@@ -46,25 +57,33 @@
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: all 0.3s ease;
             font-weight: bold;
+            transition: all 0.2s ease;
+            z-index: 10;
         }
 
         #yesBtn {
             background-color: #ff4d6d;
             color: white;
-            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            white-space: nowrap;
         }
 
         #noBtn {
-            background-color: #888;
+            background-color: #adb5bd;
             color: white;
-            position: absolute;
+            position: absolute; /* សំខាន់បំផុតសម្រាប់ឱ្យវារត់បាន */
+            transition: 0.1s ease-out;
+            touch-action: none; /* បិទ default touch ដើម្បីឱ្យ JavaScript ចាប់បានលឿន */
         }
 
-        /* សម្រាប់ផ្ទាំងជោគជ័យ */
         .hidden {
             display: none;
+        }
+
+        #successSection h1 {
+            color: #ff4d6d;
+            font-size: 2rem;
         }
     </style>
 </head>
@@ -72,7 +91,7 @@
 
     <div id="questionSection" class="container">
         <div class="gif-container">
-            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp6NGozeW5hMzN4ZHR6amFmZzR5eHh4eHh4eHh4eHh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/c76IJLufpNUMo/giphy.gif" alt="Cute Cat">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp6NGozeW5hMzN4ZHR6amFmZzR5eHh4eHh4eHh4eHh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/c76IJLufpNUMo/giphy.gif" alt="Asking Cat">
         </div>
         <h1>តើអ្នកស្រឡាញ់ខ្ញុំទេ? 🥺❤️</h1>
         <div class="buttons">
@@ -85,44 +104,54 @@
         <div class="gif-container">
             <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZpNXp6NGozeW5hMzN4ZHR6amFmZzR5eHh4eHh4eHh4eHh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="Happy Cat">
         </div>
-        <h1>យេ! ខ្ញុំក៏ស្រឡាញ់អ្នកដែរ! 😍💖</h1>
+        <h1>យេ! ខ្ញុំដឹងថាអ្នកមិនដាច់ចិត្តទេ! 😍💖</h1>
     </div>
 
     <script>
-        const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
         const questionSection = document.getElementById('questionSection');
         const successSection = document.getElementById('successSection');
 
         let yesFontSize = 1.2;
 
-        // នៅពេលដាក់ Mouse លើប៊ូតុង "No" វានឹងរត់គេច
-        noBtn.addEventListener('mouseover', () => {
-            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
-            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        // Function សម្រាប់ប្តូរទីតាំងប៊ូតុង
+        function moveButton() {
+            // គណនាទំហំអេក្រង់ដែលប៊ូតុងអាចរត់បាន (ដកទំហំប៊ូតុងចេញដើម្បីកុំឱ្យវាលោតចេញក្រៅ)
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
             
-            noBtn.style.left = `${x}px`;
-            noBtn.style.top = `${y}px`;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
 
-            // រាល់ពេលប៊ូតុង No រត់ ប៊ូតុង Yes នឹងរីកធំបន្តិចម្តងៗ
-            yesFontSize += 0.2;
-            yesBtn.style.fontSize = `${yesFontSize}rem`;
-            yesBtn.style.padding = `${15 * yesFontSize/1.2}px ${30 * yesFontSize/1.2}px`;
+            // ប៊ូតុង Yes រីកធំរាល់ពេល No រត់គេច
+            yesFontSize += 0.4;
+            yesBtn.style.fontSize = yesFontSize + "rem";
+            yesBtn.style.padding = (15 * yesFontSize/1.2) + "px " + (30 * yesFontSize/1.2) + "px";
+        }
+
+        // សម្រាប់កុំព្យូទ័រ
+        noBtn.addEventListener('mouseover', moveButton);
+
+        // សម្រាប់ទូរស័ព្ទ (ចាប់យកទាំងការប៉ះ និងការចុច)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // បិទការចុចធម្មតា
+            moveButton();
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
         });
 
         // នៅពេលចុច "Yes"
         yesBtn.addEventListener('click', () => {
             questionSection.classList.add('hidden');
             successSection.classList.remove('hidden');
-            
-            // បន្ថែម Effect ធ្លាក់បេះដូង (Optional)
-            confetti();
         });
-
-        function confetti() {
-            // អ្នកអាចបន្ថែម Library បាញ់បក្សី ឬ Effect ផ្សេងៗនៅទីនេះ
-            alert("អរគុណដែលស្រឡាញ់ខ្ញុំ! 😘");
-        }
     </script>
 </body>
 </html>
